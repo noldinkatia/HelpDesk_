@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_equipment_maintenance_request_user,equipment.maintenance.request.user,model_equipment_maintenance_request,base.group_user,1,1,1,0
+access_equipment_maintenance_dashboard_user,equipment.maintenance.dashboard.user,model_equipment_maintenance_dashboard,base.group_user,1,0,0,0
+access_hr_department_equipment_user,hr.department.equipment.user,hr.model_hr_department,base.group_user,1,0,0,0

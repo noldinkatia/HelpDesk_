@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="equipment_maintenance.Stats">
+        <div class="o_tck_stats">
+
+            <div class="o_tck_stats_header">
+                <h2><i class="fa fa-bar-chart me-2"/>Estadísticas</h2>
+                <div class="btn-group">
+                    <button class="btn"
+                            t-att-class="state.scope === 'mine' ? 'btn-primary' : 'btn-secondary'"
+                            t-on-click="() => this.setScope('mine')">Mis tickets</button>
+                    <button class="btn"
+                            t-att-class="state.scope === 'all' ? 'btn-primary' : 'btn-secondary'"
+                            t-on-click="() => this.setScope('all')">Todos</button>
+                </div>
+            </div>
+
+            <div class="o_tck_stats_cards">
+                <t t-foreach="categories" t-as="cat" t-key="cat.key">
+                    <div class="o_tck_stat_card" t-att-class="cat.css" t-on-click="() => this.openCategory(cat)">
+                        <div class="o_tck_stat_icon"><i class="fa" t-att-class="cat.icon"/></div>
+                        <div>
+                            <div class="o_tck_stat_num" t-esc="cat.count"/>
+                            <div class="o_tck_stat_label" t-esc="cat.cardLabel"/>
+                        </div>
+                    </div>
+                </t>
+            </div>
+
+            <div class="o_tck_stats_panels">
+
+                <div class="o_tck_panel">
+                    <h3><i class="fa fa-pie-chart me-2"/>Resumen General</h3>
+                    <div class="o_tck_donut_wrap">
+                        <div class="o_tck_donut">
+                            <svg viewBox="0 0 200 200">
+                                <circle cx="100" cy="100" r="70" fill="none" stroke="#eef0f5" stroke-width="30"/>
+                                <t t-foreach="segments" t-as="seg" t-key="seg_index">
+                                    <circle cx="100" cy="100" r="70" fill="none" stroke-width="30"
+                                            t-att-stroke="seg.color"
+                                            t-att-stroke-dasharray="seg.dash"
+                                            t-att-stroke-dashoffset="seg.offset"/>
+                                </t>
+                            </svg>
+                            <div class="o_tck_donut_center">
+                                <strong t-esc="total"/>
+                                <span>Total</span>
+                            </div>
+                        </div>
+                        <div class="o_tck_legend">
+                            <t t-foreach="categories" t-as="cat" t-key="cat.key">
+                                <div class="o_tck_legend_row">
+                                    <span class="o_dot" t-att-style="'background:' + cat.color"/>
+                                    <span t-esc="cat.label"/>
+                                    <strong t-esc="cat.count"/>
+                                    <span class="o_pct">(<t t-esc="cat.pct"/>%)</span>
+                                </div>
+                            </t>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="o_tck_panel">
+                    <h3><i class="fa fa-calendar me-2"/>Por Departamento</h3>
+                    <t t-if="departments.length">
+                        <div class="o_tck_bars">
+                            <t t-foreach="departments" t-as="dep" t-key="dep.name">
+                                <div class="o_tck_bar_col">
+                                    <div class="o_tck_bar_val" t-esc="dep.count"/>
+                                    <div class="o_tck_bar"
+                                         t-att-style="'height:' + dep.height + '%; background:' + dep.color"/>
+                                </div>
+                            </t>
+                        </div>
+                        <div class="o_tck_bar_labels">
+                            <t t-foreach="departments" t-as="dep" t-key="dep.name">
+                                <span t-esc="dep.name" t-att-title="dep.name"/>
+                            </t>
+                        </div>
+                    </t>
+                    <div t-else="" class="o_tck_empty">Aún no hay tickets para mostrar.</div>
+                </div>
+
+            </div>
+        </div>
+    </t>
+
+</templates>

@@ -1,0 +1,70 @@
+// Tablero "Resumen" del Helpdesk
+.o_maint_dashboard {
+    .o_kanban_renderer .o_kanban_record,
+    .o_kanban_record {
+        width: 100% !important;
+        max-width: 100% !important;
+        flex: 1 0 100% !important;
+        cursor: default;
+    }
+}
+
+.o_maint_dash {
+    padding: 1rem 1.5rem;
+}
+
+.o_maint_grid {
+    display: grid;
+    grid-template-columns: minmax(170px, 1.2fr) repeat(3, 2fr);
+    gap: 0.6rem;
+    align-items: center;
+    margin-bottom: 2.5rem;
+}
+
+.o_maint_label_title {
+    font-size: 1.6rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.o_maint_label_sub {
+    font-size: 1.1rem;
+}
+
+.o_maint_tile {
+    display: block;
+    text-align: center;
+    padding: 1.1rem 0.5rem;
+    border-radius: 0.5rem;
+    text-decoration: none !important;
+    cursor: pointer;
+
+    .o_maint_num {
+        font-size: 2.4rem;
+        font-weight: 500;
+        line-height: 1.1;
+    }
+    .o_maint_caption {
+        font-size: 1.15rem;
+    }
+}
+
+.o_maint_tile_primary {
+    background: #714b67;
+    color: #fff !important;
+    &:hover { background: #5d3d55; }
+}
+
+.o_maint_tile_light {
+    background: #f1f3f5;
+    color: #212529 !important;
+    &:hover { background: #e4e7ea; }
+    padding: 0.7rem 0.5rem;
+    .o_maint_num { font-size: 1.6rem; }
+}
+
+.o_maint_stars {
+    float: right;
+    margin-right: 0.4rem;
+    color: #f7c600;
+}

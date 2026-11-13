@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="equipment_maintenance.Helpdesk">
+        <div class="o_helpdesk_app">
+
+            <!-- BARRA SUPERIOR -->
+            <header class="o_helpdesk_topbar">
+                <div class="o_helpdesk_brand">
+                    <i class="fa fa-life-ring"/>
+                    <span>Helpdesk</span>
+                </div>
+
+                <nav class="o_helpdesk_topnav">
+                    <span>Centro de soporte</span>
+                    <span>Gestión de equipos</span>
+                </nav>
+
+                <div class="o_helpdesk_user">
+                    <i class="fa fa-bell-o"/>
+                    <div class="o_helpdesk_avatar">H</div>
+                </div>
+            </header>
+
+            <div class="o_helpdesk_body">
+
+                <!-- MENÚ LATERAL -->
+                <aside class="o_helpdesk_sidebar">
+                    <div class="o_helpdesk_sidebar_title">MENÚ PRINCIPAL</div>
+
+                    <button
+                        class="o_helpdesk_side_item"
+                        t-att-class="state.page === 'tickets' ? 'active' : ''"
+                        t-on-click="() => this.changePage('tickets')">
+                        <i class="fa fa-ticket"/>
+                        <span>Mis Tickets</span>
+                    </button>
+
+                    <button
+                        class="o_helpdesk_side_item"
+                        t-att-class="state.page === 'stats' ? 'active' : ''"
+                        t-on-click="() => this.changePage('stats')">
+                        <i class="fa fa-bar-chart"/>
+                        <span>Estadísticas</span>
+                    </button>
+                </aside>
+
+                <!-- CONTENIDO -->
+                <main class="o_helpdesk_content">
+
+                    <!-- PÁGINA DE TICKETS -->
+                    <t t-if="state.page === 'tickets'">
+                        <div class="o_helpdesk_page_header">
+                            <div>
+                                <h2>Mis Tickets</h2>
+                                <p>Administrá y consultá tus solicitudes de mantenimiento</p>
+                            </div>
+
+                            <button
+                                class="btn o_helpdesk_create_btn"
+                                t-on-click="createTicket">
+                                <i class="fa fa-plus me-2"/>
+                                Nuevo Ticket
+                            </button>
+                        </div>
+
+                        <!-- BUSCADOR Y FILTROS -->
+                        <div class="o_helpdesk_toolbar">
+                            <div class="o_helpdesk_search">
+                                <i class="fa fa-search"/>
+                                <input
+                                    type="text"
+                                    placeholder="Buscar tickets..."
+                                    t-model="state.search"/>
+                            </div>
+
+                            <select
+                                class="o_helpdesk_select"
+                                t-model="state.statusFilter">
+                                <option value="all">Todos los estados</option>
+                                <option value="draft">Borrador</option>
+                                <option value="sent">Recibido</option>
+                                <option value="in_progress">En reparación</option>
+                                <option value="done">Terminado</option>
+                                <option value="delivered">Entregado</option>
+                            </select>
+
+                            <select
+                                class="o_helpdesk_select"
+                                t-model="state.sort">
+                                <option value="newest">Más recientes</option>
+                                <option value="oldest">Más antiguos</option>
+                            </select>
+
+                            <button
+                                class="o_helpdesk_view_btn"
+                                t-att-class="state.view === 'grid' ? 'active' : ''"
+                                title="Vista de tarjetas"
+                                t-on-click="() => this.setView('grid')">
+                                <i class="fa fa-th-large"/>
+                            </button>
+
+                            <button
+                                class="o_helpdesk_view_btn"
+                                t-att-class="state.view === 'list' ? 'active' : ''"
+                                title="Vista de lista"
+                                t-on-click="() => this.setView('list')">
+                                <i class="fa fa-list"/>
+                            </button>
+                        </div>
+
+                        <div class="o_helpdesk_results">
+                            <t t-esc="visibleTickets.length"/> tickets encontrados
+                        </div>
+
+                        <!-- CARGANDO -->
+                        <t t-if="!state.loaded">
+                            <div class="o_helpdesk_empty">
+                                <i class="fa fa-spinner fa-spin fa-2x"/>
+                                <h3>Cargando tickets...</h3>
+                            </div>
+                        </t>
+
+                        <!-- SIN RESULTADOS -->
+                        <t t-elif="visibleTickets.length === 0">
+                            <div class="o_helpdesk_empty">
+                                <i class="fa fa-inbox fa-3x"/>
+                                <h3>No hay tickets para mostrar</h3>
+                                <p>Cuando tengas solicitudes, aparecerán aquí.</p>
+                            </div>
+                        </t>
+
+                        <!-- TARJETAS -->
+                        <t t-else="">
+                            <div
+                                t-att-class="state.view === 'grid'
+                                    ? 'o_helpdesk_ticket_grid'
+                                    : 'o_helpdesk_ticket_list'">
+
+                                <t t-foreach="visibleTickets" t-as="ticket" t-key="ticket.id">
+                                    <article
+                                        class="o_helpdesk_ticket_card"
+                                        t-on-click="() => this.openTicket(ticket)">
+
+                                        <div class="o_helpdesk_ticket_top">
+                                            <span class="o_helpdesk_ticket_number">
+                                                <t t-esc="getTicketNumber(ticket.id)"/>
+                                            </span>
+
+                                            <span
+                                                class="o_helpdesk_status"
+                                                t-att-class="'status-' + getStateClass(ticket.state)">
+                                                <t t-esc="getStateLabel(ticket.state)"/>
+                                            </span>
+                                        </div>
+
+                                        <div class="o_helpdesk_ticket_icon">
+                                            <i class="fa fa-wrench"/>
+                                        </div>
+
+                                        <h3>
+                                            <t t-esc="ticket.name"/>
+                                        </h3>
+
+                                        <p class="o_helpdesk_description">
+                                            <t t-esc="ticket.description || 'Sin descripción'"/>
+                                        </p>
+
+                                        <t t-if="ticket.reply_unread">
+                                            <div class="o_helpdesk_reply">
+                                                <i class="fa fa-comment"/>
+                                                Nueva respuesta disponible
+                                            </div>
+                                        </t>
+
+                                        <div class="o_helpdesk_ticket_info">
+                                            <div>
+                                                <i class="fa fa-building"/>
+                                                <strong>Departamento:</strong>
+                                                <t t-esc="ticket.department || '-'"/>
+                                            </div>
+
+                                            <div>
+                                                <i class="fa fa-map-marker"/>
+                                                <strong>Área:</strong>
+                                                <t t-esc="ticket.area || '-'"/>
+                                            </div>
+
+                                            <div>
+                                                <i class="fa fa-laptop"/>
+                                                <strong>Equipo:</strong>
+                                                <t t-esc="ticket.equipment_model || '-'"/>
+                                            </div>
+
+                                            <div>
+                                                <i class="fa fa-user"/>
+                                                <strong>Técnico:</strong>
+                                                <t t-esc="getRelationName(ticket.assigned_to_id)"/>
+                                            </div>
+
+                                            <div>
+                                                <i class="fa fa-calendar"/>
+                                                <strong>Fecha:</strong>
+                                                <t t-esc="formatDate(ticket.create_date)"/>
+                                            </div>
+                                        </div>
+                                    </article>
+                                </t>
+                            </div>
+                        </t>
+                    </t>
+
+                    <!-- PÁGINA DE ESTADÍSTICAS -->
+                    <t t-if="state.page === 'stats'">
+                        <div class="o_helpdesk_page_header">
+                            <div>
+                                <h2>Estadísticas</h2>
+                                <p>Resumen general de solicitudes de mantenimiento</p>
+                            </div>
+
+                            <select
+                                class="o_helpdesk_select"
+                                t-model="state.scope"
+                                t-on-change="(ev) => this.setScope(ev.target.value)">
+                                <option value="mine">Mis tickets</option>
+                                <option value="all">Todos los tickets</option>
+                            </select>
+                        </div>
+
+                        <t t-if="!state.loaded">
+                            <div class="o_helpdesk_empty">
+                                <i class="fa fa-spinner fa-spin fa-2x"/>
+                                <h3>Cargando estadísticas...</h3>
+                            </div>
+                        </t>
+
+                        <t t-else="">
+                            <!-- INDICADORES -->
+                            <div class="o_helpdesk_ticket_grid">
+                                <t t-foreach="categories" t-as="category" t-key="category.key">
+                                    <div
+                                        class="o_helpdesk_ticket_card"
+                                        t-on-click="() => this.openCategory(category)">
+                                        <div class="o_helpdesk_ticket_top">
+                                            <span class="o_helpdesk_ticket_number">
+                                                <t t-esc="category.cardLabel"/>
+                                            </span>
+                                            <i t-att-class="'fa ' + category.icon"/>
+                                        </div>
+
+                                        <h2>
+                                            <t t-esc="category.count"/>
+                                        </h2>
+
+                                        <div class="o_helpdesk_results">
+                                            <t t-esc="category.pct"/>% del total
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+
+                            <!-- GRÁFICO CIRCULAR -->
+                            <div class="o_helpdesk_ticket_card mt-4">
+                                <h3>Distribución de tickets</h3>
+
+                                <div class="d-flex flex-wrap align-items-center gap-4">
+                                    <svg
+                                        viewBox="0 0 180 180"
+                                        style="width: 190px; max-width: 100%;">
+
+                                        <circle
+                                            cx="90"
+                                            cy="90"
+                                            r="70"
+                                            fill="none"
+                                            stroke="#ececf2"
+                                            stroke-width="18"/>
+
+                                        <circle
+                                            t-foreach="segments"
+                                            t-as="segment"
+                                            t-key="segment_index"
+                                            cx="90"
+                                            cy="90"
+                                            r="70"
+                                            fill="none"
+                                            t-att-stroke="segment.color"
+                                            stroke-width="18"
+                                            t-att-stroke-dasharray="segment.dash"
+                                            t-att-stroke-dashoffset="segment.offset"
+                                            transform="rotate(-90 90 90)"/>
+                                    </svg>
+
+                                    <div>
+                                        <h2>
+                                            <t t-esc="total"/>
+                                        </h2>
+                                        <p class="o_helpdesk_results">Tickets registrados</p>
+
+                                        <t t-foreach="categories" t-as="category" t-key="category.key">
+                                            <div class="mb-2">
+                                                <span
+                                                    t-att-style="'display:inline-block;width:10px;height:10px;border-radius:50%;background:' + category.color + ';margin-right:8px;'"/>
+                                                <t t-esc="category.label"/>:
+                                                <strong><t t-esc="category.count"/></strong>
+                                            </div>
+                                        </t>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- TICKETS POR DEPARTAMENTO -->
+                            <div class="o_helpdesk_ticket_card mt-4">
+                                <h3>Tickets por departamento</h3>
+
+                                <t t-if="departments.length === 0">
+                                    <p class="o_helpdesk_results">Todavía no hay datos disponibles.</p>
+                                </t>
+
+                                <t t-foreach="departments" t-as="department" t-key="department.name">
+                                    <div class="mb-3">
+                                        <div class="d-flex justify-content-between mb-1">
+                                            <strong><t t-esc="department.name"/></strong>
+                                            <span><t t-esc="department.count"/></span>
+                                        </div>
+
+                                        <div style="height:10px;background:#eee;border-radius:10px;overflow:hidden;">
+                                            <div
+                                                t-att-style="'height:100%;width:' + department.height + '%;background:' + department.color + ';border-radius:10px;'"/>
+                                        </div>
+                                    </div>
+                                </t>
+                            </div>
+                        </t>
+                    </t>
+
+                </main>
+            </div>
+        </div>
+    </t>
+
+</templates>

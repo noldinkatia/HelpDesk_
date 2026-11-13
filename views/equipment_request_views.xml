@@ -1,0 +1,515 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ================================================== -->
+    <!-- TABLERO RESUMEN -->
+    <!-- ================================================== -->
+
+    <record id="view_equipment_maintenance_dashboard_kanban" model="ir.ui.view">
+        <field name="name">equipment.maintenance.dashboard.kanban</field>
+        <field name="model">equipment.maintenance.dashboard</field>
+        <field name="arch" type="xml">
+            <kanban create="0" edit="0" class="o_maint_dashboard">
+                <templates>
+                    <t t-name="card">
+                        <div class="o_maint_dash">
+                            <div class="o_maint_grid">
+                                <div>
+                                    <div class="o_maint_label_title">Mis Tickets</div>
+                                    <div class="o_maint_label_sub">Tickets abiertos</div>
+                                </div>
+                                <a type="object" name="action_open_my_open" class="o_maint_tile o_maint_tile_primary">
+                                    <div class="o_maint_num"><field name="my_open"/></div>
+                                    <div class="o_maint_caption">Tickets</div>
+                                </a>
+                                <a type="object" name="action_open_my_high" class="o_maint_tile o_maint_tile_primary">
+                                    <span class="o_maint_stars">★★</span>
+                                    <div class="o_maint_num"><field name="my_high"/></div>
+                                    <div class="o_maint_caption">Prioridad alta</div>
+                                </a>
+                                <a type="object" name="action_open_my_urgent" class="o_maint_tile o_maint_tile_primary">
+                                    <span class="o_maint_stars">★★★</span>
+                                    <div class="o_maint_num"><field name="my_urgent"/></div>
+                                    <div class="o_maint_caption">Urgentes</div>
+                                </a>
+                                <div class="o_maint_label_sub">Horas promedio abierto</div>
+                                <div class="o_maint_tile o_maint_tile_light">
+                                    <div class="o_maint_num"><field name="my_avg_open" widget="float_time"/></div>
+                                </div>
+                                <div class="o_maint_tile o_maint_tile_light">
+                                    <div class="o_maint_num"><field name="my_avg_high" widget="float_time"/></div>
+                                </div>
+                                <div class="o_maint_tile o_maint_tile_light">
+                                    <div class="o_maint_num"><field name="my_avg_urgent" widget="float_time"/></div>
+                                </div>
+                                <div class="o_maint_label_sub">Respuestas del técnico</div>
+                                <a type="object" name="action_open_my_unread" class="o_maint_tile o_maint_tile_light">
+                                    <div class="o_maint_num">✔ <field name="my_unread"/></div>
+                                    <div class="o_maint_caption">Sin leer</div>
+                                </a>
+                                <a type="object" name="action_open_my_replied" class="o_maint_tile o_maint_tile_light">
+                                    <div class="o_maint_num"><field name="my_replied"/></div>
+                                    <div class="o_maint_caption">Con respuesta</div>
+                                </a>
+                                <div/>
+                            </div>
+
+                            <div class="o_maint_grid">
+                                <div>
+                                    <div class="o_maint_label_title">Panel de TI</div>
+                                    <div class="o_maint_label_sub">Tickets por atender</div>
+                                </div>
+                                <a type="object" name="action_open_it_pending" class="o_maint_tile o_maint_tile_primary">
+                                    <div class="o_maint_num"><field name="it_pending"/></div>
+                                    <div class="o_maint_caption">Pendientes</div>
+                                </a>
+                                <a type="object" name="action_open_it_in_progress" class="o_maint_tile o_maint_tile_primary">
+                                    <div class="o_maint_num"><field name="it_in_progress"/></div>
+                                    <div class="o_maint_caption">En revisión</div>
+                                </a>
+                                <a type="object" name="action_open_it_to_deliver" class="o_maint_tile o_maint_tile_primary">
+                                    <div class="o_maint_num"><field name="it_to_deliver"/></div>
+                                    <div class="o_maint_caption">Por entregar</div>
+                                </a>
+                                <div>
+                                    <div class="o_maint_label_title">Mi Rendimiento</div>
+                                    <div class="o_maint_label_sub">Asignados a mí</div>
+                                </div>
+                                <a type="object" name="action_open_it_assigned_open" class="o_maint_tile o_maint_tile_light">
+                                    <div class="o_maint_num"><field name="it_assigned_open"/></div>
+                                    <div class="o_maint_caption">Abiertos</div>
+                                </a>
+                                <a type="object" name="action_open_it_assigned_urgent" class="o_maint_tile o_maint_tile_light">
+                                    <div class="o_maint_num"><field name="it_assigned_urgent"/></div>
+                                    <div class="o_maint_caption">Urgentes</div>
+                                </a>
+                                <a type="object" name="action_open_it_delivered_today" class="o_maint_tile o_maint_tile_light">
+                                    <div class="o_maint_num"><field name="it_delivered_today"/></div>
+                                    <div class="o_maint_caption">Entregados hoy</div>
+                                </a>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_equipment_maintenance_dashboard_form" model="ir.ui.view">
+        <field name="name">equipment.maintenance.dashboard.form</field>
+        <field name="model">equipment.maintenance.dashboard</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0" delete="0">
+                <sheet>
+                    <h2><field name="name"/></h2>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_maintenance_dashboard" model="ir.actions.act_window">
+        <field name="name">Resumen</field>
+        <field name="res_model">equipment.maintenance.dashboard</field>
+        <field name="view_mode">kanban,form</field>
+    </record>
+
+    <!-- ================================================== -->
+    <!-- KANBAN MIS TICKETS -->
+    <!-- ================================================== -->
+
+    <record id="view_equipment_maintenance_request_user_kanban" model="ir.ui.view">
+        <field name="name">equipment.maintenance.request.user.kanban</field>
+        <field name="model">equipment.maintenance.request</field>
+        <field name="arch" type="xml">
+            <kanban class="o_tck_kanban">
+                <field name="id"/>
+                <field name="state"/>
+                <field name="reply_unread"/>
+                <field name="assigned_to_id"/>
+                <field name="create_date"/>
+                <field name="name"/>
+                <field name="description"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_tck_card">
+                            <div class="o_tck_head">
+                                <span class="o_tck_code" t-out="'#TCK-' + (record.id.raw_value || record.id.value)"/>
+                                <span t-attf-class="o_tck_badge o_tck_badge_#{record.state.raw_value}">
+                                    <field name="state"/>
+                                </span>
+                            </div>
+                            <div class="o_tck_body">
+                                <div class="o_tck_icon"><i class="fa fa-desktop" title="Equipo"/></div>
+                                <div class="o_tck_text">
+                                    <div class="o_tck_title">
+                                        <field name="name"/>
+                                        <i t-if="record.reply_unread.raw_value" class="fa fa-check-circle text-success ms-1" title="Nuevo mensaje del técnico"/>
+                                    </div>
+                                    <div class="o_tck_desc"><field name="description"/></div>
+                                </div>
+                            </div>
+                            <div class="o_tck_foot">
+                                <div class="o_tck_row">
+                                    <field name="assigned_to_id" widget="many2one_avatar_user"/>
+                                    <span>Técnico: <t t-out="record.assigned_to_id.value || '-'"/></span>
+                                </div>
+                                <div class="o_tck_row">
+                                    <i class="fa fa-calendar-o" title="Fecha de creación"/>
+                                    <span>Creado: <field name="create_date"/></span>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ================================================== -->
+    <!-- KANBAN DE TI -->
+    <!-- ================================================== -->
+
+    <record id="view_equipment_maintenance_request_kanban" model="ir.ui.view">
+        <field name="name">equipment.maintenance.request.kanban</field>
+        <field name="model">equipment.maintenance.request</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" class="o_kanban_small_column">
+                <field name="name"/>
+                <field name="department"/>
+                <field name="equipment_model"/>
+                <field name="priority"/>
+                <field name="create_uid"/>
+                <field name="assigned_to_id"/>
+                <templates>
+                    <t t-name="card">
+                        <strong class="o_kanban_record_title"><field name="name"/></strong>
+                        <div class="text-muted">
+                            <field name="department"/>
+                        </div>
+                        <div class="text-muted"><field name="equipment_model"/></div>
+                        <div class="mt-2 d-flex justify-content-between align-items-center">
+                            <field name="priority" widget="priority"/>
+                            <div>
+                                <field name="create_uid" widget="many2one_avatar_user"/>
+                                <field name="assigned_to_id" widget="many2one_avatar_user"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ================================================== -->
+    <!-- LISTAS -->
+    <!-- ================================================== -->
+
+    <record id="view_equipment_maintenance_request_tree" model="ir.ui.view">
+        <field name="name">equipment.maintenance.request.list</field>
+        <field name="model">equipment.maintenance.request</field>
+        <field name="arch" type="xml">
+            <list string="Tickets">
+                <field name="priority" widget="priority" optional="show"/>
+                <field name="name"/>
+                <field name="department"/>
+                <field name="equipment_model" optional="hide"/>
+                <field name="create_uid" string="Solicitante" widget="many2one_avatar_user"/>
+                <field name="assigned_to_id" widget="many2one_avatar_user"/>
+                <field name="state" widget="badge"/>
+                <field name="create_date"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_equipment_maintenance_request_user_tree" model="ir.ui.view">
+        <field name="name">equipment.maintenance.request.user.list</field>
+        <field name="model">equipment.maintenance.request</field>
+        <field name="arch" type="xml">
+            <list string="Mis Tickets" decoration-bf="reply_unread">
+                <field name="reply_unread" column_invisible="1"/>
+                <field name="priority" widget="priority"/>
+                <field name="name"/>
+                <field name="department"/>
+                <field name="assigned_to_id" widget="many2one_avatar_user"/>
+                <field name="state" widget="badge"/>
+                <field name="reply_status" widget="badge"
+                       decoration-success="reply_status == 'unread'"
+                       decoration-info="reply_status == 'read'"/>
+                <field name="create_date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ================================================== -->
+    <!-- BÚSQUEDA -->
+    <!-- ================================================== -->
+
+    <record id="view_equipment_maintenance_request_search" model="ir.ui.view">
+        <field name="name">equipment.maintenance.request.search</field>
+        <field name="model">equipment.maintenance.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="department"/>
+                <field name="assigned_to_id"/>
+                <filter name="my_tickets" string="Mis tickets" domain="[('create_uid', '=', uid)]"/>
+                <filter name="assigned_to_me" string="Asignados a mí" domain="[('assigned_to_id', '=', uid)]"/>
+                <separator/>
+                <filter name="open" string="Abiertos" domain="[('state', '!=', 'delivered')]"/>
+                <filter name="with_reply" string="Con respuesta del técnico" domain="[('sent_diagnostic', '!=', False)]"/>
+                <filter name="unread_reply" string="Respuesta sin leer" domain="[('reply_unread', '=', True)]"/>
+                <separator/>
+                <filter name="high" string="Prioridad alta" domain="[('priority', '=', '2')]"/>
+                <filter name="urgent" string="Urgentes" domain="[('priority', '=', '3')]"/>
+                <group>
+                    <filter name="group_state" string="Estado" context="{'group_by': 'state'}"/>
+                    <filter name="group_priority" string="Prioridad" context="{'group_by': 'priority'}"/>
+                    <filter name="group_department" string="Departamento" context="{'group_by': 'department'}"/>
+                    <filter name="group_assigned" string="Técnico" context="{'group_by': 'assigned_to_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ================================================== -->
+    <!-- FORMULARIO DEL USUARIO -->
+    <!-- ================================================== -->
+
+    <record id="view_equipment_maintenance_request_user_form" model="ir.ui.view">
+        <field name="name">equipment.maintenance.request.user.form</field>
+        <field name="model">equipment.maintenance.request</field>
+        <field name="arch" type="xml">
+            <form string="Mi Solicitud de Mantenimiento">
+                <header>
+                    <button name="action_send_to_it" type="object" string="Enviar a Informática"
+                            class="oe_highlight" invisible="state != 'draft'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,sent,in_progress,done,delivered"/>
+                </header>
+                <sheet>
+                    <field name="technician_user_ids" invisible="1"/>
+                    <div class="alert alert-success" role="alert" invisible="not sent_diagnostic">
+                        ✔ El técnico respondió a tu ticket. Revisa su respuesta más abajo.
+                    </div>
+                    <group>
+                        <group>
+                            <field name="name" readonly="state != 'draft'"/>
+                            <field name="department" string="Departamento"
+                                   required="1" readonly="state != 'draft'"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="equipment_model" readonly="state != 'draft'"/>
+                            <field name="priority" widget="priority" readonly="state != 'draft'"/>
+                            <field name="assigned_to_id"
+                                   widget="many2one_avatar_user"
+                                   domain="[('id', 'in', technician_user_ids)]"
+                                   readonly="state != 'draft'"/>
+                        </group>
+                    </group>
+                    <separator string="Descripción del Problema"/>
+                    <field name="description" nolabel="1"
+                           placeholder="Explique qué problema presenta su equipo..."
+                           readonly="state != 'draft'"/>
+                    <separator string="Respuesta de Informática"/>
+                    <field name="sent_diagnostic" nolabel="1" readonly="1"
+                           placeholder="El técnico aún no ha enviado un diagnóstico para este equipo..."/>
+                    <group invisible="not diagnostic_sent_date">
+                        <field name="diagnostic_sent_date" readonly="1"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ================================================== -->
+    <!-- FORMULARIO DEL TÉCNICO -->
+    <!-- ================================================== -->
+
+    <record id="view_equipment_maintenance_request_form" model="ir.ui.view">
+        <field name="name">equipment.maintenance.request.form</field>
+        <field name="model">equipment.maintenance.request</field>
+        <field name="arch" type="xml">
+            <form string="Gestión de Solicitud (TI)">
+                <header>
+                    <button name="action_send_to_it" type="object" string="Enviar a Informática"
+                            class="oe_highlight" invisible="state != 'draft'"/>
+                    <button name="action_set_in_progress" type="object" string="Iniciar Revisión"
+                            class="oe_highlight" invisible="state != 'sent'"/>
+                    <button name="action_set_done" type="object" string="Marcar Terminado"
+                            class="oe_highlight" invisible="state != 'in_progress'"/>
+                    <button name="action_set_delivered" type="object" string="Entregar Equipo"
+                            class="oe_highlight" invisible="state != 'done'"/>
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,sent,in_progress,done,delivered"/>
+                </header>
+                <sheet>
+                    <field name="technician_user_ids" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="department" string="Departamento"
+                                   required="1"
+                                   options="{'no_create': True, 'no_open': True}"/>
+                        </group>
+                        <group>
+                            <field name="create_uid" string="Solicitante" readonly="1"
+                                   widget="many2one_avatar_user"/>
+                            <field name="equipment_model"/>
+                            <field name="priority" widget="priority"/>
+                            <field name="assigned_to_id"
+                                   widget="many2one_avatar_user"
+                                   domain="[('id', 'in', technician_user_ids)]"/>
+                        </group>
+                    </group>
+                    <separator string="Descripción del Problema"/>
+                    <field name="description" nolabel="1" readonly="1"/>
+                    <separator string="Informe Técnico"/>
+                    <field name="diagnostic" nolabel="1"
+                           placeholder="Escriba aquí el diagnóstico, la falla encontrada y los trabajos realizados..."/>
+                    <button name="action_send_diagnostic" type="object"
+                            string="Enviar Diagnóstico al Usuario"
+                            class="btn-primary mb-3"
+                            invisible="state in ('draft', 'sent') or not diagnostic"/>
+                    <group invisible="not diagnostic_sent_date">
+                        <field name="diagnostic_sent_date" string="Último envío al usuario" readonly="1"/>
+                        <field name="reply_status" string="Estado de lectura"/>
+                    </group>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- ================================================== -->
+    <!-- REPORTES -->
+    <!-- ================================================== -->
+
+    <record id="view_equipment_maintenance_request_graph" model="ir.ui.view">
+        <field name="name">equipment.maintenance.request.graph</field>
+        <field name="model">equipment.maintenance.request</field>
+        <field name="arch" type="xml">
+            <graph string="Tickets por estado" type="bar">
+                <field name="state"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="view_equipment_maintenance_request_pivot" model="ir.ui.view">
+        <field name="name">equipment.maintenance.request.pivot</field>
+        <field name="model">equipment.maintenance.request</field>
+        <field name="arch" type="xml">
+            <pivot string="Análisis de Tickets">
+                <field name="department" type="row"/>
+                <field name="state" type="col"/>
+            </pivot>
+        </field>
+    </record>
+
+    <!-- ================================================== -->
+    <!-- ACCIONES Y MENÚS -->
+    <!-- ================================================== -->
+
+    <record id="action_my_maintenance_requests" model="ir.actions.act_window">
+        <field name="name">Mis Tickets</field>
+        <field name="res_model">equipment.maintenance.request</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="domain">[('create_uid', '=', uid)]</field>
+        <field name="search_view_id" ref="view_equipment_maintenance_request_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">¡Crea tu primera solicitud de mantenimiento!</p>
+            <p>Reporta problemas con tus equipos y consulta los diagnósticos enviados por Informática.</p>
+        </field>
+    </record>
+
+    <record id="action_my_view_kanban" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_equipment_maintenance_request_user_kanban"/>
+        <field name="act_window_id" ref="action_my_maintenance_requests"/>
+    </record>
+
+    <record id="action_my_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_equipment_maintenance_request_user_tree"/>
+        <field name="act_window_id" ref="action_my_maintenance_requests"/>
+    </record>
+
+    <record id="action_my_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="3"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_equipment_maintenance_request_user_form"/>
+        <field name="act_window_id" ref="action_my_maintenance_requests"/>
+    </record>
+
+    <record id="action_all_maintenance_requests" model="ir.actions.act_window">
+        <field name="name">Todos los Tickets</field>
+        <field name="res_model">equipment.maintenance.request</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="search_view_id" ref="view_equipment_maintenance_request_search"/>
+    </record>
+
+    <record id="action_all_view_list" model="ir.actions.act_window.view">
+        <field name="sequence" eval="1"/>
+        <field name="view_mode">list</field>
+        <field name="view_id" ref="view_equipment_maintenance_request_tree"/>
+        <field name="act_window_id" ref="action_all_maintenance_requests"/>
+    </record>
+
+    <record id="action_all_view_kanban" model="ir.actions.act_window.view">
+        <field name="sequence" eval="2"/>
+        <field name="view_mode">kanban</field>
+        <field name="view_id" ref="view_equipment_maintenance_request_kanban"/>
+        <field name="act_window_id" ref="action_all_maintenance_requests"/>
+    </record>
+
+    <record id="action_all_view_form" model="ir.actions.act_window.view">
+        <field name="sequence" eval="3"/>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_equipment_maintenance_request_form"/>
+        <field name="act_window_id" ref="action_all_maintenance_requests"/>
+    </record>
+
+    <record id="action_maintenance_reporting" model="ir.actions.act_window">
+        <field name="name">Análisis de Tickets</field>
+        <field name="res_model">equipment.maintenance.request</field>
+        <field name="view_mode">graph,pivot</field>
+    </record>
+
+    <record id="action_maintenance_stats" model="ir.actions.client">
+        <field name="name">Estadísticas</field>
+        <field name="tag">equipment_maintenance.stats</field>
+    </record>
+
+    <record id="action_equipment_helpdesk" model="ir.actions.client">
+        <field name="name">Helpdesk</field>
+        <field name="tag">equipment_maintenance.helpdesk</field>
+    </record>
+
+    <!-- MENÚS -->
+    <menuitem id="menu_equipment_maintenance_root" name="Helpdesk" sequence="10"/>
+
+    <menuitem id="menu_equipment_helpdesk" name="Panel Helpdesk"
+              parent="menu_equipment_maintenance_root" action="action_equipment_helpdesk" sequence="1"/>
+
+    <menuitem id="menu_overview" name="Resumen"
+              parent="menu_equipment_maintenance_root" action="action_maintenance_dashboard" sequence="10"/>
+
+    <menuitem id="menu_tickets_root" name="Tickets"
+              parent="menu_equipment_maintenance_root" sequence="20"/>
+
+    <menuitem id="menu_my_requests" name="Mis Tickets"
+              parent="menu_tickets_root" action="action_my_maintenance_requests" sequence="10"/>
+
+    <menuitem id="menu_all_requests" name="Todos los Tickets"
+              parent="menu_tickets_root" action="action_all_maintenance_requests" sequence="20"/>
+
+    <menuitem id="menu_stats" name="Estadísticas"
+              parent="menu_tickets_root" action="action_maintenance_stats" sequence="30"/>
+
+    <menuitem id="menu_reporting" name="Reportes"
+              parent="menu_equipment_maintenance_root" action="action_maintenance_reporting" sequence="40"/>
+
+</odoo>

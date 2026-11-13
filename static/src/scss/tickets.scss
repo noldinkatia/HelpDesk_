@@ -1,0 +1,231 @@
+
+/* ==========================================
+   HELP DESK - TARJETAS DE TICKETS
+========================================== */
+
+/* Contenedor de tarjetas */
+.o_helpdesk_app .o_helpdesk_ticket_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 20px;
+    width: 100%;
+}
+
+/* Tarjeta individual */
+.o_helpdesk_app .o_helpdesk_ticket_card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    padding: 20px;
+    background: #ffffff;
+    border: 1px solid #eceaf2;
+    border-radius: 13px;
+    box-shadow: 0 3px 12px rgba(40, 30, 70, 0.04);
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.o_helpdesk_app .o_helpdesk_ticket_card:hover {
+    transform: translateY(-3px);
+    border-color: #d9cbed;
+    box-shadow: 0 8px 22px rgba(70, 45, 110, 0.10);
+}
+
+.o_helpdesk_app .o_helpdesk_ticket_card h3 {
+    margin: 12px 0 8px;
+    color: #302b40;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* Cabecera de tarjeta */
+.o_helpdesk_app .o_helpdesk_ticket_top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.o_helpdesk_app .o_helpdesk_ticket_number {
+    color: #9996a5;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* Estados */
+.o_helpdesk_app .o_helpdesk_status {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 10px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.o_helpdesk_app .o_helpdesk_status.status-draft {
+    background: #f0eff3;
+    color: #777482;
+}
+
+.o_helpdesk_app .o_helpdesk_status.status-received {
+    background: #fff1d9;
+    color: #b77918;
+}
+
+.o_helpdesk_app .o_helpdesk_status.status-progress {
+    background: #e6efff;
+    color: #4778c6;
+}
+
+.o_helpdesk_app .o_helpdesk_status.status-done {
+    background: #f0e8fb;
+    color: #8754bd;
+}
+
+.o_helpdesk_app .o_helpdesk_status.status-delivered {
+    background: #e3f6eb;
+    color: #329567;
+}
+
+/* Icono del equipo */
+.o_helpdesk_app .o_helpdesk_ticket_icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    margin-top: 18px;
+    border-radius: 11px;
+    background: #f0ebfa;
+    color: #7551ad;
+    font-size: 20px;
+}
+
+/* Descripción */
+.o_helpdesk_app .o_helpdesk_description {
+    display: -webkit-box;
+    min-height: 38px;
+    margin: 0 0 16px;
+    overflow: hidden;
+    color: #898797;
+    font-size: 12px;
+    line-height: 1.6;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+}
+
+/* Notificación de respuesta */
+.o_helpdesk_app .o_helpdesk_reply {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 10px 0 13px;
+    padding: 9px 11px;
+    border: 1px solid #ccebd8;
+    border-radius: 8px;
+    background: #e9f8ef;
+    color: #268452;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.o_helpdesk_app .o_helpdesk_reply i {
+    font-size: 15px;
+}
+
+/* Información inferior */
+.o_helpdesk_app .o_helpdesk_ticket_info {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid #f0eff3;
+    color: #888696;
+    font-size: 11px;
+}
+
+.o_helpdesk_app .o_helpdesk_ticket_info div {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.o_helpdesk_app .o_helpdesk_ticket_info i {
+    width: 13px;
+    color: #9a91ac;
+}
+
+.o_helpdesk_app .o_helpdesk_ticket_info strong {
+    overflow: hidden;
+    color: #555264;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Vista de lista */
+.o_helpdesk_app .o_helpdesk_ticket_list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.o_helpdesk_app .o_helpdesk_ticket_list .o_helpdesk_ticket_card {
+    width: 100%;
+    padding: 17px 20px;
+}
+
+/* Sin resultados */
+.o_helpdesk_app .o_helpdesk_empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 220px;
+    padding: 35px 20px;
+    border: 1px dashed #dedbe7;
+    border-radius: 12px;
+    background: #ffffff;
+    color: #9996a5;
+    text-align: center;
+}
+
+.o_helpdesk_app .o_helpdesk_empty i {
+    color: #9b83c1;
+}
+
+.o_helpdesk_app .o_helpdesk_empty h3 {
+    margin: 14px 0 7px;
+    color: #555264;
+    font-size: 16px;
+    font-weight: 700;
+}
+
+.o_helpdesk_app .o_helpdesk_empty p {
+    margin: 0;
+    font-size: 12px;
+}
+
+/* ==========================================
+   DISEÑO RESPONSIVE
+========================================== */
+
+@media (max-width: 768px) {
+    .o_helpdesk_app .o_helpdesk_ticket_grid {
+        grid-template-columns: 1fr;
+    }
+
+    .o_helpdesk_app .o_helpdesk_ticket_card {
+        padding: 16px;
+    }
+
+    .o_helpdesk_app .o_helpdesk_ticket_top {
+        align-items: flex-start;
+    }
+}
